@@ -1,0 +1,38 @@
+[project]
+name = "oneliner-venv-py3-11"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Zhaolan Huang", email = "zhaolan94@gmail.com" }
+]
+requires-python = "==3.11.*"
+dependencies = [
+    "cffi>=2.1.1",
+    "iree-base-compiler[onnx]==3.14",
+    "iree-tools-tf>=20260316.1567",
+    "iree-turbine>=3.9.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.1.3",
+    "pyyaml>=6.0.4",
+    "scikit-learn>=1.9.1",
+    "tensorflow==2.19.0",
+    "tf-keras==2.19.0",
+    "tflite>=2.18.0",
+    "torch>=2.15.0",
+    "tosa-converter-for-tflite>=2026.11.0",
+]
+
+[project.scripts]
+oneliner-venv-py3-11 = "oneliner_venv_py3_11:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
